@@ -50,7 +50,13 @@ export async function POST(req: Request) {
     if (action === "logout") {
       const token = cookies().get(SESSION_COOKIE)?.value;
       await deleteSession(token);
-      cookies().delete(SESSION_COOKIE);
+      cookies().set(SESSION_COOKIE, "", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+        maxAge: 0,
+        path: "/",
+      });
       return NextResponse.json({ ok: true, user: null });
     }
 
@@ -105,9 +111,10 @@ export async function POST(req: Request) {
 
     cookies().set(SESSION_COOKIE, result.token, {
       httpOnly: true,
-      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: 30 * 24 * 60 * 60,
       path: "/",
-      maxAge: 60 * 60 * 24 * 30,
     });
 
     return NextResponse.json({

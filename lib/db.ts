@@ -148,6 +148,16 @@ export function hashPassword(password: string, salt: string): string {
   return crypto.scryptSync(password, salt, 64).toString("hex");
 }
 
+function verifyPasswordHash(expectedHash: string, storedHash: string): boolean {
+  if (!expectedHash || !storedHash) return false;
+  const expectedBuf = Buffer.from(expectedHash, "hex");
+  const storedBuf = Buffer.from(storedHash, "hex");
+  if (expectedBuf.length === 0 || expectedBuf.length !== storedBuf.length) {
+    return false;
+  }
+  return crypto.timingSafeEqual(expectedBuf, storedBuf);
+}
+
 type SupabaseProfileRow = {
   id: string;
   name: string;
@@ -296,7 +306,7 @@ export async function authenticateUser(params: {
 
     const user = mapRowToUser(row as SupabaseProfileRow);
     const expectedHash = hashPassword(params.password, user.salt);
-    if (expectedHash !== user.passwordHash) {
+    if (!verifyPasswordHash(expectedHash, user.passwordHash)) {
       throw new Error("Invalid email or password.");
     }
 
@@ -363,7 +373,7 @@ export async function authenticateUser(params: {
   }
 
   const expectedHash = hashPassword(params.password, user.salt);
-  if (expectedHash !== user.passwordHash) {
+  if (!verifyPasswordHash(expectedHash, user.passwordHash)) {
     throw new Error("Invalid email or password.");
   }
 
