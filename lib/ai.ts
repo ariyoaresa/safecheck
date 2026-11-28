@@ -84,19 +84,24 @@ Rules:
 export const SCAN_MOCK = JSON.stringify({
   productName: "Paracetamol 500mg Tablets",
   nafdacNo: "A4-1234",
-  expiry: "03/2027",
+  expiry: "03/2028",
 });
 
 export const SCAN_MOCK_PRESETS: Record<string, string> = {
   registered: JSON.stringify({
     productName: "Paracetamol 500mg Tablets",
     nafdacNo: "A4-1234",
-    expiry: "03/2027",
+    expiry: "03/2028",
   }),
   expired: JSON.stringify({
     productName: "Vitamin C 1000mg Chewable",
     nafdacNo: "B1-5678",
     expiry: "01/2023",
+  }),
+  unclear_expiry: JSON.stringify({
+    productName: "Milo Activ-Go Food Drink 400g",
+    nafdacNo: "01-0452",
+    expiry: null,
   }),
   unregistered: JSON.stringify({
     productName: "QuickCure Miracle Capsule",
@@ -113,3 +118,32 @@ export const INGREDIENT_MOCK = JSON.stringify({
     { name: "Sugar", flag: "ok", note: "OK" },
   ],
 });
+
+export const INGREDIENT_MOCK_PRESETS: Record<string, string> = {
+  peanut_snack: JSON.stringify({
+    ingredients: [
+      { name: "Wheat flour", flag: "ok", note: "OK" },
+      { name: "Roasted Peanut Paste", flag: "warn", note: "Common allergen" },
+      { name: "Sodium benzoate (E211)", flag: "warn", note: "Preservative" },
+      { name: "Refined cane sugar", flag: "warn", note: "High sugar" },
+      { name: "Iodized salt", flag: "ok", note: "OK" },
+    ],
+  }),
+  dairy_drink: JSON.stringify({
+    ingredients: [
+      { name: "Whole Milk Powder", flag: "warn", note: "Dairy allergen" },
+      { name: "Malted Barley Extract", flag: "warn", note: "Contains gluten" },
+      { name: "Soy Lecithin (E322)", flag: "warn", note: "Soy emulsifier" },
+      { name: "Cocoa Powder", flag: "ok", note: "OK" },
+      { name: "Vitamin B6 & B12", flag: "ok", note: "OK" },
+    ],
+  }),
+  clean_water: JSON.stringify({
+    ingredients: [
+      { name: "Purified Water", flag: "ok", note: "OK" },
+      { name: "Calcium Chloride", flag: "ok", note: "OK" },
+      { name: "Magnesium Sulfate", flag: "ok", note: "OK" },
+      { name: "Sodium Bicarbonate", flag: "ok", note: "OK" },
+    ],
+  }),
+};

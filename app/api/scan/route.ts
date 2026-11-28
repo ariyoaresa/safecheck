@@ -7,6 +7,21 @@ export async function POST(req: Request) {
     const form = await req.formData();
     const file = form.get("image") as File | null;
     const preset = (form.get("preset") as string | null) || "";
+    const manualNafdac = (form.get("manualNafdac") as string | null)?.trim() || "";
+    const manualExpiry = (form.get("manualExpiry") as string | null)?.trim() || "";
+    const manualName = (form.get("manualName") as string | null)?.trim() || "";
+
+    // Direct manual verification path (no photo needed)
+    if (manualNafdac) {
+      return NextResponse.json(
+        scanVerdict({
+          productName: manualName || null,
+          nafdacNo: manualNafdac,
+          expiry: manualExpiry || null,
+        })
+      );
+    }
+
     if (!file) {
       return NextResponse.json({ error: "No image sent" }, { status: 400 });
     }
